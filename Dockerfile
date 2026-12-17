@@ -14,7 +14,10 @@
 # Build locally (VERSION defaults to package.json's):
 #   ./scripts/package.sh && mkdir -p release && mv ocs-dockerjobs-app-*.zip* release/
 #   DOCKER_CONTEXT=default docker build -t docker-jobs-app:0.1.0 .
-FROM nginxinc/nginx-unprivileged:1.27-alpine AS runtime
+# 1.27 is end of life; 1.31 is the current mainline (alpine 3.24). No apk upgrade here: the
+# image build has no network access in CI, so a newer base tag is the only way to
+# pick up OS fixes.
+FROM nginxinc/nginx-unprivileged:1.31.7-alpine3.24 AS runtime
 LABEL Author="Serco - Space unit"
 
 COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
